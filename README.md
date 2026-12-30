@@ -14,6 +14,8 @@
 
 </div>
 
+**Why?** I made Kodverk for fun, to help me build my own projects. I wanted Claude Code and Codex to work together on two $20 plans, instead of paying for a $100 one 😂
+
 ## Start
 
 ```sh
