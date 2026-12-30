@@ -1,4 +1,0 @@
-#!/bin/sh
-# The command's name before 2026-12-29, when the app was called AgentRelay.
-echo "AgentRelay is now Kodverk. Next time, start it with: kodverk $*" >&2
-exec "$(dirname "$0")/kodverk" "$@"
