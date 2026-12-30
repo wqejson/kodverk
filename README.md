@@ -24,9 +24,9 @@ cd kodverk
 
 Your browser opens and shows you the rest.
 
-**You need:** macOS or Linux, Python 3.9+, Git 2.36+, and
-[Claude Code](https://code.claude.com/docs/en/setup) or
-[Codex](https://developers.openai.com/codex/cli) with your own plan. Both is best.
+**You need:**
+- macOS or Linux, Python 3.9+, Git 2.36+
+- The **command line versions** of [Claude Code](https://code.claude.com/docs/en/setup) and/or [Codex](https://developers.openai.com/codex/cli), installed and signed in with your own plan. Both is best.
 
 ## How it works
 
