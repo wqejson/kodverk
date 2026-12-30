@@ -6,8 +6,6 @@
 
 **One goal. Claude Code and Codex build it side by side. You merge.**
 
-[![Tests](https://github.com/wqejson/kodverk/actions/workflows/tests.yml/badge.svg)](https://github.com/wqejson/kodverk/actions/workflows/tests.yml)
-
 ![A goal becomes a plan, agents work on it side by side, and the finished work is merged](docs/images/demo.gif)
 
 <sub>The real app, with made-up data.</sub>
