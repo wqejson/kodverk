@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Inter"; src: url("./fonts/inter-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Inter"; src: url("./fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Sofia Sans Extra Condensed"; src: url("./fonts/sofia-sans-extra-condensed-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Sofia Sans Extra Condensed"; src: url("./fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; src: url("./fonts/jetbrains-mono-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "JetBrains Mono"; src: url("./fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Each place on the page sets the same names: the page itself, the teal track and a yellow notice. */
+:root, .page {
+  --bg: #fcfcfa; --sunk: #f3f4f1; --deep: #e5e7e2; --line: #e3e5e0; --edge: #888e89; --ink: #1f2524; --soft: #46504e; --mute: #5e6765; --ok: #1b7050;
+  --add-bg: #e7f3eb; --del: #ad3340; --del-bg: #fbecec; --codex: #3560c9; --claude: #b2521f; --focus: #24666d; --track: #e3eeed; --mark: #b98a1d;
+  color-scheme: light;
+}
+.dark, .dark .page {
+  --bg: #17191a; --sunk: #1f2223; --deep: #2d3132; --line: #2e3233; --edge: #727a7b; --ink: #edefee; --soft: #cacfce; --mute: #a0a8a7; --ok: #7fd3a8;
+  --add-bg: #1d3029; --del: #f2a3a0; --del-bg: #3b2526; --codex: #82a4f5; --claude: #ee9767; --focus: #8cc7cd; --track: #1f434a; --mark: #f3d271;
+  color-scheme: dark;
+}
+.page { background: var(--bg); color: var(--ink); }
+.track {
+  --bg: var(--track);
+  --sunk: #d5e3e2; --deep: #c5d7d6; --line: #bfd2d1; --edge: #6d8786; --ink: #1c2b2c; --soft: #3a4f50; --mute: #48605f; --ok: #14633f;
+  --del: #a02a38; --del-bg: #fbecec; --codex: #3560c9; --claude: #b2521f; --focus: #1c2b2c;
+  color-scheme: light; background: var(--track); color: var(--ink);
+}
+.dark .track {
+  --sunk: rgb(0 0 0 / 0.2); --deep: rgb(0 0 0 / 0.34); --line: rgb(255 255 255 / 0.16); --edge: rgb(255 255 255 / 0.5); --ink: #f3f6f5; --soft: #ccdcdc; --mute: #ccdcdc; --ok: #a5e8c6;
+  --del: #ffcfcb; --del-bg: #4a2b2e; --codex: #95b4ff; --claude: #f5a273; --focus: #f3d271;
+  color-scheme: dark;
+}
+.alert, .dark .alert {
+  --bg: #f3d271; --sunk: rgb(28 27 24 / 0.1); --deep: rgb(28 27 24 / 0.16); --line: rgb(28 27 24 / 0.25); --edge: #1c1b18;
+  --ink: #1c1b18; --soft: #1c1b18; --mute: #3d3a2c; --ok: #1c1b18; --del: #8a1022; --del-bg: #fff0ea; --focus: #1c1b18;
+  --codex: #1f4fd8; --claude: #a83c06;
+  color-scheme: light; background: #f3d271; color: var(--ink);
+}
+
+/* Our names, then the names beUI expects. */
+@theme inline {
+  --color-bg: var(--bg); --color-sunk: var(--sunk); --color-deep: var(--deep); --color-line: var(--line); --color-edge: var(--edge);
+  --color-ink: var(--ink); --color-soft: var(--soft); --color-mute: var(--mute); --color-ok: var(--ok);
+  --color-add-bg: var(--add-bg); --color-del: var(--del); --color-del-bg: var(--del-bg);
+  --color-codex: var(--codex); --color-claude: var(--claude); --color-alert: #f3d271; --color-night: #1c1b18; --color-mark: var(--mark);
+  --color-background: var(--bg); --color-foreground: var(--ink); --color-card: var(--bg); --color-border: var(--edge);
+  --color-primary: var(--ink); --color-primary-foreground: var(--bg); --color-muted: var(--sunk);
+  --color-muted-foreground: var(--mute); --color-ring: var(--focus);
+  --font-sans: "Inter", system-ui, sans-serif; --font-head: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  /* The visible height of the header, and how far it slides up. main.tsx measures both. */
+  html { --head: 64px; --lift: 0px; scroll-padding-top: var(--head); }
+  /* Keeps a focused control clear of the message box, which stays at the bottom. */
+  html:has(#message) { scroll-padding-bottom: 170px; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+  h1, h2, .big { font-family: var(--font-head); font-weight: 800; line-height: 1; }
+  h1, h2 { text-wrap: balance; }
+  h1 { font-size: clamp(38px, 4.6vw, 64px); }
+  h2 { font-size: 32px; }
+  h3 { font-weight: 600; }
+  button { cursor: pointer; touch-action: manipulation; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  #main:focus-visible { outline: none; }
+  input, textarea, select { border: 1px solid var(--edge); border-radius: 8px; background: var(--bg); font-size: 16px; }
+  input, select { min-height: 44px; padding: 0 12px; }
+  textarea { padding: 12px 14px; resize: vertical; }
+  ::placeholder { color: var(--mute); opacity: 1; }
+  input:hover, textarea:hover, select:hover { border-color: var(--ink); }
+}
+
+@layer utilities {
+  .code { font-family: var(--font-mono); font-size: 13px; }
+  .chip { min-width: 0; padding: 2px 7px; border-radius: 5px; background: var(--deep); color: var(--soft); overflow-wrap: anywhere; }
+  .enter { animation: enter 0.35s var(--ease-out); }
+  .live { animation: live 1.4s ease-in-out infinite; }
+  .run { transition: left 0.9s var(--ease-out), right 0.9s var(--ease-out), width 0.9s var(--ease-out); }
+  .shine {
+    color: transparent; background: linear-gradient(90deg, var(--mute) 35%, var(--ink) 50%, var(--mute) 65%) 0 0 / 250% 100%;
+    background-clip: text; animation: shine 1.8s linear infinite;
+  }
+  /* Bands run from edge to edge, and what is in them keeps the same margins. */
+  .w { padding-inline: max(clamp(16px, 3.4vw, 48px), calc((100% - 1560px) / 2)); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 36px 56px; }
+  .split { display: grid; gap: 28px 56px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .split { grid-template-columns: 300px minmax(0, 1fr); } .split.end { grid-template-columns: minmax(0, 1fr) 320px; } }
+  .finish { background: repeating-conic-gradient(#fff 0 25%, #101412 0 50%) 0 0 / 26px 28px; }
+  .finish.flat { height: 14px; background-size: 14px 14px; }
+  .lane { display: grid; grid-template-columns: 56px 224px minmax(0, 1fr) 26px 132px; }
+  @media (max-width: 640px) { .lane { grid-template-columns: 44px 138px minmax(0, 1fr) 26px 84px; } }
+}
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } }
+@keyframes live { 50% { opacity: 0.35; } }
+@keyframes shine { from { background-position: 125% 0; } to { background-position: -25% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { animation: none !important; transition: none !important; }
+  .shine { color: var(--soft); background: none; }
+}

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kodverk"
+version = "0.2.0"
+description = "Plan a goal, let Claude Code and Codex agents work on it side by side, then review and merge"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+kodverk = "kodverk.cli:main"
+
+[tool.setuptools]
+packages = ["kodverk"]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+kodverk = ["web/*", "web/assets/*"]
